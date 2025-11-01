@@ -1,0 +1,66 @@
+[package]
+name = "alephium-web3"
+version = "2.0.7"
+edition = "2021"
+authors = ["Alephium dev <dev@alephium.org>"]
+license = "GPL-3.0-or-later"
+description = "A Rust library to interact with the Alephium platform"
+repository = "https://github.com/alephium/alephium-web3"
+homepage = "https://github.com/alephium/alephium-web3"
+keywords = ["alephium", "blockchain", "web3", "crypto"]
+categories = ["cryptography", "web-programming"]
+
+[dependencies]
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Cryptography
+blake2 = "0.10"
+secp256k1 = { version = "0.29", features = ["rand", "recovery"] }
+ed25519-dalek = { version = "2.1", features = ["rand_core"] }
+p256 = { version = "0.13", features = ["ecdsa"] }
+sha2 = "0.10"
+rand = "0.8"
+bip32 = "0.5"
+bip39 = { version = "2.0", features = ["rand"] }
+pbkdf2 = { version = "0.12", features = ["simple"] }
+hmac = "0.12"
+
+# Encoding
+hex = "0.4"
+bs58 = "0.5"
+base64 = "0.22"
+
+# HTTP Client
+reqwest = { version = "0.12", features = ["json", "blocking"] }
+tokio = { version = "1.0", features = ["full"] }
+
+# Utilities
+thiserror = "1.0"
+anyhow = "1.0"
+bytes = "1.0"
+num-bigint = { version = "0.4", features = ["serde"] }
+num-traits = "0.2"
+
+# Async
+async-trait = "0.1"
+futures = "0.3"
+
+[dev-dependencies]
+tokio-test = "0.4"
+mockito = "1.0"
+
+[lib]
+name = "alephium_web3"
+path = "src/lib.rs"
+crate-type = ["lib", "cdylib"]
+
+[[example]]
+name = "simple_transfer"
+path = "examples/simple_transfer.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

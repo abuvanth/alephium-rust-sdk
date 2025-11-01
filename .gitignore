@@ -1,0 +1,25 @@
+node_modules/
+coverage/
+lerna-debug.log
+/dist
+/dev
+.ralph-lsp/
+
+# Rust build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+Cargo.lock
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Test artifacts
+*.profraw
+*.gcda
+*.gcno
